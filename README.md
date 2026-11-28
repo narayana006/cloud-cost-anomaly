@@ -2,9 +2,9 @@
 
 Detect unusual daily cloud spend from a cost CSV and explain which service, account or tag caused it.
 
-**Status:** early but working. Today it reads a daily cost CSV, flags anomalous days per service and account (or any combination of service, account and tag) against a robust trailing baseline, and names the rows that drove each one, as Markdown or JSON. It also reads AWS Cost and Usage Report (CUR) CSV files, Google Cloud billing export CSV files and Azure Cost Management export CSV files directly. It does not send alerts yet. See the [checklist](#features).
+**Status:** early but working. Today it reads a daily cost CSV, flags anomalous days per service and account (or any combination of service, account and tag) against a robust trailing baseline, and names the rows that drove each one, as Markdown or JSON. It also reads AWS Cost and Usage Report (CUR) CSV files, Google Cloud billing export CSV files and Azure Cost Management export CSV files directly. It can also post a summary to a Slack or generic JSON webhook when anomalies are found. See the [checklist](#features).
 
-It only reads a file you give it. It never talks to a cloud account.
+It only reads a file you give it. It never talks to a cloud account. The only network call it can make is the optional webhook POST you ask for.
 
 ## Install
 
@@ -173,6 +173,25 @@ Top contributors:
 
 Only CSV is read; the Azure API, storage-account paths and Parquet exports are not supported. The sample is synthetic.
 
+## Webhook alerts
+
+Pass `--webhook-url` (or set the `CLOUD_COST_ANOMALY_WEBHOOK` environment variable, which keeps the URL out of shell history and process lists) to POST a summary when at least one anomaly is found. Nothing is sent when the scan is clean. The report is still printed or written as usual.
+
+```bash
+export CLOUD_COST_ANOMALY_WEBHOOK=https://hooks.slack.com/services/XXX/YYY/ZZZ
+cloud-cost-anomaly scan --export examples/daily_costs.csv --days 5
+```
+
+With the default `--webhook-format slack` the body is `{"text": ...}`, which Slack incoming webhooks and most compatible chat tools accept. For the sample above the message text is:
+
+```
+*Cloud cost anomalies: 2 found* (2025-04-06 to 2025-04-10, grouped by service + account)
+• 2025-04-07 AmazonCloudWatch / staging: 68.13 vs baseline 7.02 (+61.11), mostly `(untagged)` (100%)
+• 2025-04-06 AmazonCloudWatch / staging: 64.73 vs baseline 7.02 (+57.72), mostly `(untagged)` (100%)
+```
+
+`--webhook-format json` posts the same document as `--format json`. At most 10 anomalies are listed in the Slack text. The request has a 10 second timeout and no retries; if the webhook cannot be reached or answers with a non-2xx status, the error goes to stderr and the exit status is 1. Only `http://` and `https://` URLs are accepted. The Slack path has been tested against a fake HTTP sender, not a live Slack workspace.
+
 ## How detection works
 
 1. Rows are summed into one daily series per group. The default group is service + account.
@@ -205,6 +224,8 @@ cloud-cost-anomaly scan --export FILE [options]
 | `--top N` | 3 | Contributors listed per anomaly |
 | `--format {markdown,json}` | markdown | Output format |
 | `--output FILE` | stdout | Write the report to a file |
+| `--webhook-url URL` | none | POST a summary here when anomalies are found (or set `CLOUD_COST_ANOMALY_WEBHOOK`) |
+| `--webhook-format {slack,json}` | slack | Body sent to the webhook |
 | `--fail-on-anomaly` | off | Exit with status 2 if anything is flagged, for use in cron or CI |
 
 Exit status is 0 on success, 1 for a bad file or bad options, and 2 with `--fail-on-anomaly` when anomalies exist.
@@ -292,8 +313,8 @@ cloud-cost-anomaly scan --export examples/daily_costs.csv --days 5 --top 1 --for
 - [x] Reads AWS, Google Cloud and Azure billing exports (AWS CUR CSV, Google Cloud billing export CSV, Azure Cost Management CSV and a generic daily cost CSV)
 - [x] Daily anomaly detection per service, account and tag
 - [x] Explains each anomaly by its largest contributing line items
-- [ ] Slack or webhook alerts
-- [x] No write access to cloud accounts required (reads a local file or stdin, makes no network calls)
+- [x] Slack or webhook alerts
+- [x] No write access to cloud accounts required (reads a local file or stdin, makes no network calls unless you configure a webhook)
 
 ## Limitations
 

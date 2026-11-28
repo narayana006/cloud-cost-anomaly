@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 
 from . import __version__
@@ -10,6 +11,7 @@ from .aws_cur import read_aws_cur, read_aws_cur_file
 from .azure_cost import read_azure_cost, read_azure_cost_file
 from .gcp_billing import read_gcp_billing, read_gcp_billing_file
 from .detect import GROUP_FIELDS, Settings, scan
+from .notify import NotifyError, send
 from .loader import CostFileError, read_costs, read_costs_file
 from .report import to_json, to_markdown
 
@@ -56,6 +58,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--format", choices=("markdown", "json"), default="markdown",
                    help="output format (default: markdown)")
     p.add_argument("--output", metavar="FILE", help="write the report here instead of stdout")
+    p.add_argument("--webhook-url", metavar="URL",
+                   help="POST a summary here when anomalies are found (Slack incoming "
+                        "webhook or any URL accepting JSON); falls back to the "
+                        "CLOUD_COST_ANOMALY_WEBHOOK environment variable")
+    p.add_argument("--webhook-format", choices=("slack", "json"), default="slack",
+                   help="slack sends {\"text\": ...}; json sends the full JSON report "
+                        "(default: slack)")
     p.add_argument("--fail-on-anomaly", action="store_true",
                    help="exit with status 2 when at least one anomaly is found")
     return parser
@@ -104,6 +113,13 @@ def main(argv: list[str] | None = None) -> int:
             handle.write(text)
     else:
         sys.stdout.write(text)
+    webhook = args.webhook_url or os.environ.get("CLOUD_COST_ANOMALY_WEBHOOK")
+    if webhook:
+        try:
+            send(webhook, result, settings, args.webhook_format)
+        except NotifyError as exc:
+            print(f"cloud-cost-anomaly: error: {exc}", file=sys.stderr)
+            return 1
     return 2 if args.fail_on_anomaly and result.anomalies else 0
 
 
