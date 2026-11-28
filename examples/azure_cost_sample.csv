@@ -1,0 +1,91 @@
+Date,SubscriptionId,MeterCategory,Tags,CostInBillingCurrency
+03/01/2025,sub-prod,Virtual Machines,"""team"": ""web""",59.30
+03/01/2025,sub-prod,Virtual Machines,"""team"": ""data""",38.60
+03/01/2025,sub-prod,Storage,,20.30
+03/02/2025,sub-prod,Virtual Machines,"""team"": ""web""",58.29
+03/02/2025,sub-prod,Virtual Machines,"""team"": ""data""",40.14
+03/02/2025,sub-prod,Storage,,19.73
+03/03/2025,sub-prod,Virtual Machines,"""team"": ""web""",58.23
+03/03/2025,sub-prod,Virtual Machines,"""team"": ""data""",40.03
+03/03/2025,sub-prod,Storage,,19.07
+03/04/2025,sub-prod,Virtual Machines,"""team"": ""web""",59.73
+03/04/2025,sub-prod,Virtual Machines,"""team"": ""data""",38.28
+03/04/2025,sub-prod,Storage,,19.18
+03/05/2025,sub-prod,Virtual Machines,"""team"": ""web""",59.70
+03/05/2025,sub-prod,Virtual Machines,"""team"": ""data""",41.31
+03/05/2025,sub-prod,Storage,,19.25
+03/06/2025,sub-prod,Virtual Machines,"""team"": ""web""",58.89
+03/06/2025,sub-prod,Virtual Machines,"""team"": ""data""",40.51
+03/06/2025,sub-prod,Storage,,20.90
+03/07/2025,sub-prod,Virtual Machines,"""team"": ""web""",60.31
+03/07/2025,sub-prod,Virtual Machines,"""team"": ""data""",39.59
+03/07/2025,sub-prod,Storage,,20.95
+03/08/2025,sub-prod,Virtual Machines,"""team"": ""web""",58.19
+03/08/2025,sub-prod,Virtual Machines,"""team"": ""data""",41.43
+03/08/2025,sub-prod,Storage,,19.58
+03/09/2025,sub-prod,Virtual Machines,"""team"": ""web""",58.58
+03/09/2025,sub-prod,Virtual Machines,"""team"": ""data""",38.47
+03/09/2025,sub-prod,Storage,,19.62
+03/10/2025,sub-prod,Virtual Machines,"""team"": ""web""",61.26
+03/10/2025,sub-prod,Virtual Machines,"""team"": ""data""",38.72
+03/10/2025,sub-prod,Storage,,20.16
+03/11/2025,sub-prod,Virtual Machines,"""team"": ""web""",60.56
+03/11/2025,sub-prod,Virtual Machines,"""team"": ""data""",39.49
+03/11/2025,sub-prod,Storage,,20.10
+03/12/2025,sub-prod,Virtual Machines,"""team"": ""web""",58.25
+03/12/2025,sub-prod,Virtual Machines,"""team"": ""data""",38.24
+03/12/2025,sub-prod,Storage,,19.41
+03/13/2025,sub-prod,Virtual Machines,"""team"": ""web""",60.72
+03/13/2025,sub-prod,Virtual Machines,"""team"": ""data""",39.71
+03/13/2025,sub-prod,Storage,,19.63
+03/14/2025,sub-prod,Virtual Machines,"""team"": ""web""",60.34
+03/14/2025,sub-prod,Virtual Machines,"""team"": ""data""",39.81
+03/14/2025,sub-prod,Storage,,19.60
+03/15/2025,sub-prod,Virtual Machines,"""team"": ""web""",61.18
+03/15/2025,sub-prod,Virtual Machines,"""team"": ""data""",40.80
+03/15/2025,sub-prod,Storage,,19.49
+03/16/2025,sub-prod,Virtual Machines,"""team"": ""web""",60.30
+03/16/2025,sub-prod,Virtual Machines,"""team"": ""data""",40.10
+03/16/2025,sub-prod,Storage,,20.75
+03/17/2025,sub-prod,Virtual Machines,"""team"": ""web""",60.92
+03/17/2025,sub-prod,Virtual Machines,"""team"": ""data""",39.15
+03/17/2025,sub-prod,Storage,,20.96
+03/18/2025,sub-prod,Virtual Machines,"""team"": ""web""",58.47
+03/18/2025,sub-prod,Virtual Machines,"""team"": ""data""",39.67
+03/18/2025,sub-prod,Storage,,20.51
+03/19/2025,sub-prod,Virtual Machines,"""team"": ""web""",58.61
+03/19/2025,sub-prod,Virtual Machines,"""team"": ""data""",39.96
+03/19/2025,sub-prod,Storage,,19.08
+03/20/2025,sub-prod,Virtual Machines,"""team"": ""web""",60.67
+03/20/2025,sub-prod,Virtual Machines,"""team"": ""data""",41.06
+03/20/2025,sub-prod,Storage,,20.15
+03/21/2025,sub-prod,Virtual Machines,"""team"": ""web""",61.50
+03/21/2025,sub-prod,Virtual Machines,"""team"": ""data""",39.25
+03/21/2025,sub-prod,Storage,,20.39
+03/22/2025,sub-prod,Virtual Machines,"""team"": ""web""",60.38
+03/22/2025,sub-prod,Virtual Machines,"""team"": ""data""",40.32
+03/22/2025,sub-prod,Storage,,19.91
+03/23/2025,sub-prod,Virtual Machines,"""team"": ""web""",61.36
+03/23/2025,sub-prod,Virtual Machines,"""team"": ""data""",41.78
+03/23/2025,sub-prod,Storage,,19.95
+03/24/2025,sub-prod,Virtual Machines,"""team"": ""web""",60.66
+03/24/2025,sub-prod,Virtual Machines,"""team"": ""data""",38.24
+03/24/2025,sub-prod,Storage,,20.40
+03/25/2025,sub-prod,Virtual Machines,"""team"": ""web""",60.59
+03/25/2025,sub-prod,Virtual Machines,"""team"": ""data""",41.97
+03/25/2025,sub-prod,Storage,,20.64
+03/26/2025,sub-prod,Virtual Machines,"""team"": ""web""",59.14
+03/26/2025,sub-prod,Virtual Machines,"""team"": ""data""",39.54
+03/26/2025,sub-prod,Storage,,20.34
+03/27/2025,sub-prod,Virtual Machines,"""team"": ""web""",58.09
+03/27/2025,sub-prod,Virtual Machines,"""team"": ""data""",39.85
+03/27/2025,sub-prod,Storage,,19.34
+03/28/2025,sub-prod,Virtual Machines,"""team"": ""web""",58.47
+03/28/2025,sub-prod,Virtual Machines,"""team"": ""data""",338.24
+03/28/2025,sub-prod,Storage,,20.54
+03/29/2025,sub-prod,Virtual Machines,"""team"": ""web""",58.52
+03/29/2025,sub-prod,Virtual Machines,"""team"": ""data""",338.99
+03/29/2025,sub-prod,Storage,,19.78
+03/30/2025,sub-prod,Virtual Machines,"""team"": ""web""",61.49
+03/30/2025,sub-prod,Virtual Machines,"""team"": ""data""",338.32
+03/30/2025,sub-prod,Storage,,19.90

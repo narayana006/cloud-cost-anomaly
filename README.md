@@ -2,7 +2,7 @@
 
 Detect unusual daily cloud spend from a cost CSV and explain which service, account or tag caused it.
 
-**Status:** early but working. Today it reads a daily cost CSV, flags anomalous days per service and account (or any combination of service, account and tag) against a robust trailing baseline, and names the rows that drove each one, as Markdown or JSON. It also reads AWS Cost and Usage Report (CUR) CSV files and Google Cloud billing export CSV files directly. It does not yet read Azure cost exports, and it does not send alerts. See the [checklist](#features).
+**Status:** early but working. Today it reads a daily cost CSV, flags anomalous days per service and account (or any combination of service, account and tag) against a robust trailing baseline, and names the rows that drove each one, as Markdown or JSON. It also reads AWS Cost and Usage Report (CUR) CSV files, Google Cloud billing export CSV files and Azure Cost Management export CSV files directly. It does not send alerts yet. See the [checklist](#features).
 
 It only reads a file you give it. It never talks to a cloud account.
 
@@ -147,6 +147,32 @@ Top contributors:
 
 Only CSV is read; the BigQuery API, Cloud Storage paths, and the Console "Cost table" CSV report (which has a different layout) are not supported. The sample is synthetic.
 
+## Azure Cost Management input
+
+Use `--source azure` to scan an Azure Cost Management export (the "actual cost" export or a Cost analysis download) saved as CSV. Header names are matched ignoring case, spaces and underscores.
+
+Columns used: `Date` (also `UsageDateTime`/`UsageDate`; `YYYY-MM-DD` or `MM/DD/YYYY`), `MeterCategory` (service; also `ServiceName`, `ConsumedService`), `SubscriptionId` (account; also `SubscriptionGuid`, `SubscriptionName`) and `CostInBillingCurrency` (also `PreTaxCost`, `Cost`, `CostUSD`). To explain anomalies by a resource tag, pass its key with `--tag-key`, which reads that entry of the `Tags` column (JSON, with or without the outer braces) and shows it as `<key>=<value>`. Without `--tag-key`, every row is `(untagged)`.
+
+```bash
+cloud-cost-anomaly scan --source azure --tag-key team --export examples/azure_cost_sample.csv --days 5
+```
+
+```markdown
+**3 anomalies found**, largest change first.
+
+| Date | Service | Account | Cost | Baseline | Change | Score |
+|---|---|---|---:|---:|---:|---:|
+| 2025-03-30 | Virtual Machines | sub-prod | 399.81 | 100.55 | +299.26 (+298%) | 59.5 |
+| 2025-03-29 | Virtual Machines | sub-prod | 397.51 | 100.55 | +296.96 (+295%) | 59.1 |
+| 2025-03-28 | Virtual Machines | sub-prod | 396.71 | 100.28 | +296.44 (+296%) | 59.1 |
+
+Top contributors:
+
+- `team=data`: 338.32 vs usual 40.03 (+298.29, 100% of the change)
+```
+
+Only CSV is read; the Azure API, storage-account paths and Parquet exports are not supported. The sample is synthetic.
+
 ## How detection works
 
 1. Rows are summed into one daily series per group. The default group is service + account.
@@ -166,7 +192,7 @@ cloud-cost-anomaly scan --export FILE [options]
 | Option | Default | Meaning |
 |---|---|---|
 | `--export FILE` | required | Cost CSV, or `-` for stdin |
-| `--source {generic,aws-cur,gcp-billing}` | generic | Input layout |
+| `--source {generic,aws-cur,gcp-billing,azure}` | generic | Input layout |
 | `--tag-key KEY` | none | With `aws-cur`: tag from `resourceTags/user:KEY`. With `gcp-billing`: label `KEY` |
 | `--ignore-credits` | off | With `gcp-billing`: use gross cost, ignore credits |
 | `--days N` | 30 | Check the most recent N days in the file (counted back from the last date in the file, not from today) |
@@ -263,7 +289,7 @@ cloud-cost-anomaly scan --export examples/daily_costs.csv --days 5 --top 1 --for
 
 ## Features
 
-- [ ] Reads AWS, Google Cloud and Azure billing exports (today: AWS CUR CSV, Google Cloud billing export CSV and a generic daily cost CSV; Azure still to do)
+- [x] Reads AWS, Google Cloud and Azure billing exports (AWS CUR CSV, Google Cloud billing export CSV, Azure Cost Management CSV and a generic daily cost CSV)
 - [x] Daily anomaly detection per service, account and tag
 - [x] Explains each anomaly by its largest contributing line items
 - [ ] Slack or webhook alerts
@@ -271,7 +297,7 @@ cloud-cost-anomaly scan --export examples/daily_costs.csv --days 5 --top 1 --for
 
 ## Limitations
 
-- Only AWS CUR and Google Cloud billing export (both CSV) have adapters. For Azure cost exports, flatten to the generic CSV above first. No `s3://` paths.
+- Only CSV exports are read (AWS CUR, Google Cloud billing export, Azure Cost Management). No Parquet, no `s3://` or other remote paths.
 - No weekly seasonality model. A service that is much more expensive on one weekday than the others can be flagged on that day; widen `--baseline-days`, raise `--threshold`, or use `--min-change` to quieten it.
 - A sustained step change is reported for roughly the first half of the baseline window, until the median catches up. There is no separate "level shift" classification.
 - One `tag` value per row. Multiple tag keys need to be combined into one string (for example `team=data;env=prod`) before export.
@@ -288,7 +314,7 @@ python examples/generate_sample.py   # regenerates the sample CSV deterministica
 
 ## Contributing
 
-Issues and pull requests are welcome. The most useful contributions right now are billing-export adapters (Azure is next) that turn a real export into the CSV schema above, and reports of false positives with a (scrubbed) series that reproduces them. Please include a test with any code change.
+Issues and pull requests are welcome. The most useful contributions right now are billing-export adapters (for example Parquet or other providers) that turn a real export into the CSV schema above, and reports of false positives with a (scrubbed) series that reproduces them. Please include a test with any code change.
 
 Built and maintained by [Narayana Vemburaj](https://github.com/narayana006).
 
